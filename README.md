@@ -50,6 +50,10 @@ npx skills add NorthlineSystems/vibe-shield-lite
 - Self-contained HTML report with severity filtering and one-click prompt copy
 - CI gate controls (`--fail-on`, `.vibeshieldignore`, and baseline diff mode)
 
+**Get Pro:** [Payhip — €29](https://payhip.com/b/Rp0uo) · [Gumroad — €31](https://northlinesystems.gumroad.com/l/topoqv) · [Product page](https://northlinesystems.pages.dev/vibe-shield)
+
+_Technical pre-install check — not a substitute for a formal security audit._
+
 ## License
 
 MIT License — Northline Systems.
