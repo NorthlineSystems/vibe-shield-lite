@@ -1,0 +1,53 @@
+name: "Vibe Shield Lite"
+description: "Offline pre-deploy security check for Lovable, Bolt, Cursor, v0, and Next.js/Supabase apps"
+author: "Northline Systems"
+
+inputs:
+  path:
+    description: "Directory to scan (relative to repository root)"
+    required: false
+    default: "."
+  format:
+    description: "Output format: text, md, or json"
+    required: false
+    default: "md"
+  include_tests:
+    description: "Set to true to include test and fixture directories"
+    required: false
+    default: "false"
+
+outputs:
+  exit_code:
+    description: "Scanner exit code (0 = pass, 1 = critical/high findings, 2 = error)"
+    value: ${{ steps.scan.outputs.exit_code }}
+  verdict:
+    description: "PASS, FAIL, or ERROR"
+    value: ${{ steps.scan.outputs.verdict }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Vibe Shield Lite
+      id: scan
+      shell: bash
+      run: |
+        set +e
+        ARGS=("${{ inputs.path }}" "--format" "${{ inputs.format }}")
+        if [ "${{ inputs.include_tests }}" = "true" ]; then
+          ARGS+=("--include-tests")
+        fi
+
+        python3 "${{ github.action_path }}/scripts/vibeshield_lite.py" "${ARGS[@]}"
+        RC=$?
+
+        echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
+        if [ "$RC" -eq 0 ]; then
+          echo "verdict=PASS" >> "$GITHUB_OUTPUT"
+          exit 0
+        elif [ "$RC" -eq 1 ]; then
+          echo "verdict=FAIL" >> "$GITHUB_OUTPUT"
+          exit 1
+        else
+          echo "verdict=ERROR" >> "$GITHUB_OUTPUT"
+          exit "$RC"
+        fi
