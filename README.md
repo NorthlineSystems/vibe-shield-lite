@@ -36,7 +36,7 @@ npx skills add NorthlineSystems/vibe-shield-lite
 ## GitHub Action
 
 ```yaml
-- uses: NorthlineSystems/vibe-shield-lite@v1
+- uses: NorthlineSystems/vibe-shield-lite@v1.0.0
   with:
     path: "."
     format: "md"
